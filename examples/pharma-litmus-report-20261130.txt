@@ -1,0 +1,9 @@
+== SCMS pharma supply chain front-stage checks (10,324 records, USAID/PEPFAR 2006-2015)
+  [data] 10324 shipment records; unparseable dates: 0
+  [data] non-numeric freight cost: 4126 (40%), non-numeric weight: 3952 (38%) — utilization screening impossible on those rows; flagged, not faked
+  [conservation] amount reconciliation (value == pack price x qty): 598/10324 mismatches (5.8%); 472 of them sub-dollar (rounding-like), 126 substantive; worst |gap| $49.90 (record 26208)
+  [data] implausible early deliveries (>200 days before schedule): 18 (min -372 days) — scheduled-date entry errors
+  [time] delay profile: median 0 days, mean -6.0; late >30d: 230 (2.2%), >90d: 40; max 192 days
+  [time] late-30d ranking by mode: Ocean 9.7% (n=371), Truck 2.5% (n=2830), Air 1.9% (n=6113), Air Charter 0.8% (n=650), N/A 0.3% (n=360)
+  [scope] N-1 / connectivity / utilization gates: OUT OF SCOPE, DECLARED — this is transaction-level supply chain data (orders, prices, lead times), not a network topology. The heavy computation these gates precede is demand forecasting / replenishment optimization on clean inputs.
+  VERDICT: FAIL: conservation

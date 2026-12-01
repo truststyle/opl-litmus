@@ -1,0 +1,33 @@
+=== LOGISTICS9 FRONT-STAGE CHECKS (intact network) ===
+[conservation] total production 315.0 トン/日 == total demand 315.0 トン/日 (loss=0 convention): PASS
+[structure] connected & unique feasible routing: PASS
+[reference] intact-network min service-margin score S = 0.94595
+
+=== LOGISTICS9 N-1: ALL 9 SINGLE-LINK CLOSURES ===
+(assumed capacities: access roads 250 / trunk roads 200 トン/日 — illustrative; warn line 80%)
+ closure  max utilization  congested    min S  verdict
+   F1-R4                —          —        —     FAIL  工場の孤立（構造的に成立しない）
+   F2-R7                —          —        —     FAIL  工場の孤立（構造的に成立しない）
+   F3-R9                —          —        —     FAIL  工場の孤立（構造的に成立しない）
+     5-7           107.5%        6-9    0.867    ALERT
+     6-9           107.5%        5-7    0.884    ALERT
+     7-8            78.8%        5-7    0.931     PASS
+     8-9            78.8%        6-9    0.940     PASS
+     4-5            63.0%        3-9    0.792     PASS
+     4-6            63.0%        3-9    0.905     PASS
+
+=== REDISPATCH LEG: production shift 55 トン/日 (F2 -> F1, exact sensitivity -1) ===
+(R1 boundary convention per the registered protocol: target back to <= 80%, inclusive)
+-- closure 5-7: congested road after shift at 80.0% on 6-9
+   R1 target road back to <= 80%: PASS   R2 no new capacity exceedance: PASS   R3 exact/float agreement < 1e-10: PASS
+   => re-verified response: CLEARED (対応済み)
+-- closure 6-9: congested road after shift at 80.0% on 5-7
+   R1 target road back to <= 80%: PASS   R2 no new capacity exceedance: PASS   R3 exact/float agreement < 1e-10: PASS
+   => re-verified response: CLEARED (対応済み)
+
+=== RELABEL-INVARIANCE GATE (③ vocabulary-swap invariance) ===
+closure table vs archived standard-system log: IDENTICAL (6 numeric rows match, 3 structural FAILs)
+redispatch leg vs archived relief log: both ALERT closures back to 80.0% (matches) (R1 protocol: <= 80%, inclusive)
+RELABEL-INVARIANCE GATE: PASS — the translated model reproduces
+the standard-system results exactly under the declared vocabulary swap; the translation
+is certified by the tool itself, not by assertion.

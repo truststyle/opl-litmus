@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: >-
+  If you use OPL-Litmus in your work, please cite it as below.
+title: OPL-Litmus
+authors:
+  - family-names: Ishikawa
+    given-names: Yuji
+    orcid: "https://orcid.org/0009-0004-5229-4802"
+version: 1.0.0
+date-released: "2026-12-01"
+identifiers:
+  - type: DOI
+    value: "10.5281/zenodo.24623587"
+    description: Archived power-flow prototype (Zenodo)
+repository-code: "https://github.com/YOUR_ACCOUNT/opl-litmus"
+license: MIT
