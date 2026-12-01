@@ -1,0 +1,14 @@
+=== IEEE 9-BUS N-1 CONTINGENCY LITMUS ===
+ out   branch  C0 conn  C1 rank   C2 res   C3 float C4 ACit   C5 ACres  maxflow
+   1 1-     4     FAIL     FAIL     FAIL       FAIL      30    1.8e-01  -
+   2 2-     7     FAIL     FAIL     FAIL       FAIL       -    1.6e+00  -
+   3 3-     9     FAIL     FAIL     FAIL       FAIL       -    1.6e+00  -
+   4 4-     5     PASS     PASS     PASS       PASS       7    7.4e-15  1.575
+   5 4-     6     PASS     PASS     PASS       PASS       6    7.1e-15  1.575
+   6 5-     7     PASS     PASS     PASS       PASS       6    7.1e-15  2.150
+   7 6-     9     PASS     PASS     PASS       PASS       6    2.8e-14  2.150
+   8 7-     8     PASS     PASS     PASS       PASS       6    1.1e-14  1.575
+   9 8-     9     PASS     PASS     PASS       PASS       6    5.3e-15  1.575
+
+summary: 6/9 contingencies all-gates PASS
+(base case in companion log-ieee9.txt: all gates PASS)

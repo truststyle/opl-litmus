@@ -1,0 +1,17 @@
+=== IEEE 9-BUS N-1 LITMUS: CONGESTION & VOLTAGE RANKING ===
+(assumed ratings: 2.5 pu transformers / 2.0 pu lines -- replace with real ratings)
+
+ out  branch  max load %  on line  minV (PQ)     |dV|  C6<80%  note
+   1     1-4           -        -          -        -    FAIL  ISLANDED (structurally infeasible)
+   2     2-7           -        -          -        -    FAIL  ISLANDED (structurally infeasible)
+   3     3-9           -        -          -        -    FAIL  ISLANDED (structurally infeasible)
+   6     5-7      107.5%      6-9    0.86655  0.07940   ALERT  AC 6 it
+   7     6-9      107.5%      5-7    0.88350  0.06245   ALERT  AC 6 it
+   8     7-8       78.8%      5-7    0.93139  0.04625    PASS  AC 6 it
+   9     8-9       78.8%      6-9    0.94026  0.03717    PASS  AC 6 it
+   4     4-5       63.0%      3-9    0.79177  0.15418    PASS  AC 7 it
+   5     4-6       63.0%      3-9    0.90512  0.04907    PASS  AC 6 it
+
+Reading: worst congestion first. 'ALERT' = max loading exceeds 80% of the
+assumed rating (C6). minV/|dV| are static voltage-security indicators;
+dynamic stability is out of scope (see README positioning statement).

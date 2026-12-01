@@ -1,0 +1,16 @@
+=== IEEE 9-BUS PRECONDITION LITMUS REPORT ===
+[PASS] G0 gen dispatch equals load   (gen=63/20 load=63/20)
+[PASS] G1 network connectivity   (9/9 buses)
+[PASS] G2 Bdc symmetric + positive diagonal   (sym=True, posdiag=True)
+[PASS] G3 reduced-Bdc rank = N-1   (rank=8, N-1=8)
+[PASS] G4 exact DC residual = 0   (residual=0)
+[PASS] G5 float engine vs exact < 1e-10   (max diff=1.67e-16)
+[PASS] G6 flows invariant under relabeling   (invariant=True)
+[PASS] G7 AC Newton converges < 30 iters, mismatch < 1e-10   (iters=4, final mismatch=6.03e-13)
+[PASS] G8 AC residual (re-substitution) < 1e-8   (maxP=6.03e-13, maxQ=5.13e-13)
+
+DC exact angles (deg): {1: 0.0, 2: 14.0688, 3: 14.0852, 4: 0.0, 5: -1.0718, 6: 1.1601, 7: 8.4288, 8: 6.1801, 9: 8.797}
+AC final angles (deg): {1: 0.0, 2: -14.0767, 3: -14.0835, 4: 0.3144, 5: 1.4751, 6: -0.8844, 7: -8.3816, 8: -6.1249, 9: -8.7659}
+max |DC-AC| angle diff (rad): 0.4916
+AC voltages: {5: 0.94595, 6: 0.95418, 7: 0.99197, 8: 0.98022, 9: 0.99588}
+slack P (pu): 0.0929, gen Q2/Q3 (pu): -0.2068 / -0.1434

@@ -1,0 +1,11 @@
+=== DC POWER FLOW LITMUS REPORT ===
+[PASS] G0 injection balance sum(P)=0   (sum=0)
+[PASS] G1 network connectivity   (reached 4/4 buses)
+[PASS] G2 B symmetric + diag dominant   (sym=True, diag_ok=True)
+[PASS] G3 reduced-B rank = n-1   (rank=3)
+[PASS] G4 exact residual = 0   (|B*theta - P| = 0)
+[PASS] G5 float engine vs exact: |diff| < 1e-10   (max diff = 2.78e-17)
+[PASS] G6 rule-independence (flows invariant under relabeling)   (invariant=True)
+
+exact theta: ['0.000000 (= 0)', '-0.105310 (= -119/1130)', '-0.189381 (= -107/565)', '-0.069912 (= -79/1130)']
+flow 0->1 exact: -119/113

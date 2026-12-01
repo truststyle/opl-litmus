@@ -1,0 +1,24 @@
+=== C6 CONGESTION RELIEF: ALERT -> VERIFIED RESPONSE ===
+
+-- outage 5-7: line 6-9 at 107.5% of assumed rating 2.0 pu
+   signed flow on 6-9: -2.1500 pu
+   sensitivities: dflow/dP2 = -1.0000, dflow/dP3 = -1.0000
+   chosen: gen 2, sensitivity -1.0000 (exact -1)
+   relief: DECREASE P2 by 0.5500 pu (55.0 MW), slack absorbs
+   R1 target line now 80.0%  -> PASS
+   R2 worst other line 3-9 at 63.0%  -> PASS
+   R3 exact residual = 0  -> PASS
+   slack absorbs -0.5500 pu; new dispatch P2=1.0250, P3=1.5750
+
+-- outage 6-9: line 5-7 at 107.5% of assumed rating 2.0 pu
+   signed flow on 5-7: -2.1500 pu
+   sensitivities: dflow/dP2 = -1.0000, dflow/dP3 = -1.0000
+   chosen: gen 2, sensitivity -1.0000 (exact -1)
+   relief: DECREASE P2 by 0.5500 pu (55.0 MW), slack absorbs
+   R1 target line now 80.0%  -> PASS
+   R2 worst other line 8-9 at 78.8%  -> PASS
+   R3 exact residual = 0  -> PASS
+   slack absorbs -0.5500 pu; new dispatch P2=1.0250, P3=1.5750
+
+Note: ratings are assumed (illustrative); the relief protocol itself
+(exact sensitivity -> redispatch -> full re-verify) is the transferable part.
