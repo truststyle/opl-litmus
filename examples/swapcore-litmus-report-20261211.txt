@@ -1,0 +1,117 @@
+SWAPCORE 2026-12-11: one computation core, two vocabulary packs
+static screening; synthetic translated benchmark; stdlib only
+
+==============================================================================
+RENDER: POWER EDITION: IEEE 9-bus (Anderson-Fouad), the public standard test system
+(a) observed source: public standard test system, engines from the public repo truststyle/opl-litmus (MIT). Ratings assumed, illustrative.
+
+[front stage, intact network]
+  conservation (production == demand, loss = 0): PASS
+  C0 connectivity: PASS
+  C1 unique feasible routing: PASS
+  C2 exact residual = 0: PASS
+  C3 float vs exact < 1e-10: PASS
+  min voltage magnitude V1 (readout, pu), intact: 0.94595 (new readout, not in the archived table)
+  generation P2/P3 = 157.5 MW each; the slack bus absorbs the rest
+
+[N-1 contingency enumeration, all 9 branches]
+closure                 C0   C2   C3  max util   on edge     minS  verdict
+B1-B4 (transformer)      F    .    .         -         -        -  FAIL(構造)  islanding: the separated region has no supply (structurally infeasible)
+B2-B7 (transformer)      F    .    .         -         -        -  FAIL(構造)  islanding: the separated region has no supply (structurally infeasible)
+B3-B9 (transformer)      F    .    .         -         -        -  FAIL(構造)  islanding: the separated region has no supply (structurally infeasible)
+B4-B5 (line)             P    P    P     63.0%     B2-B7    0.792  PASS
+B4-B6 (line)             P    P    P     63.0%     B2-B7    0.905  PASS
+B5-B7 (line)             P    P    P    107.5%     B6-B9    0.867  ALERT
+B6-B9 (line)             P    P    P    107.5%     B5-B7    0.884  ALERT
+B7-B8 (line)             P    P    P     78.8%     B5-B7    0.931  PASS
+B8-B9 (line)             P    P    P     78.8%     B6-B9    0.940  PASS
+
+[relief leg: redispatch, exact sensitivity, then full re-verify]
+  ALERT closure B5-B7:
+    shift at B2 by -55.0 MW (sensitivity -1.0000, exact), balancer absorbs
+    R1 target back to <= 80%: 80.0% -> PASS
+    R2 no new exceedance (worst other B3-B9 63.0%): PASS
+    R3 exact residual still 0: PASS
+  ALERT closure B6-B9:
+    shift at B2 by -55.0 MW (sensitivity -1.0000, exact), balancer absorbs
+    R1 target back to <= 80%: 80.0% -> PASS
+    R2 no new exceedance (worst other B8-B9 78.8%): PASS
+    R3 exact residual still 0: PASS
+
+==============================================================================
+RENDER: LOGISTICS EDITION: LOGISTICS9, a declared translation of the SAME instance
+(b) declared: identical numbers under the declared mapping below. NOT operational logistics data; assumed capacities illustrative.
+DECLARED MAPPING (宣言された対応; all conversions stated, none hidden):
+  1 pu (100 MVA base)             -> 100 トン/日 (throughput unit)
+  generator buses 1/2/3            -> factories F1 (balancer) / F2 / F3
+  load buses 5/6/8                -> demand centers D5/D6/D8 (125/90/100 トン/日)
+  no-load buses 4/7/9             -> relay nodes R4/R7/R9
+  transformers (r = 0 branches)    -> access roads (capacity 250 トン/日, assumed)
+  transmission lines              -> trunk roads (capacity 200 トン/日, assumed)
+  branch reactance x              -> routing split coefficient (same numbers)
+  AC voltage magnitude (pu)       -> service-margin score S (synthetic analogue)
+  transport loss                  -> 0 by convention (conservation gate checks
+                                     production == demand exactly)
+
+[front stage, intact network]
+  conservation (production == demand, loss = 0): PASS
+  C0 connectivity: PASS
+  C1 unique feasible routing: PASS
+  C2 exact residual = 0: PASS
+  C3 float vs exact < 1e-10: PASS
+  min service-margin score S (synthetic analogue; ranking only), intact: 0.94595 (new readout, not in the archived table)
+  production F2/F3 = 157.5 t/day each; F1 (balancer) absorbs the rest
+
+[単一障害の全列挙（全9枝）]
+closure                 C0   C2   C3  max util   on edge     minS  verdict
+F1-R4 (access road)      F    .    .         -         -        -  FAIL(構造)  工場の孤立（構造的に成立しない）
+F2-R7 (access road)      F    .    .         -         -        -  FAIL(構造)  工場の孤立（構造的に成立しない）
+F3-R9 (access road)      F    .    .         -         -        -  FAIL(構造)  工場の孤立（構造的に成立しない）
+R4-D5 (trunk road)       P    P    P     63.0%     F2-R7    0.792  PASS
+R4-D6 (trunk road)       P    P    P     63.0%     F2-R7    0.905  PASS
+D5-R7 (trunk road)       P    P    P    107.5%     D6-R9    0.867  ALERT
+D6-R9 (trunk road)       P    P    P    107.5%     D5-R7    0.884  ALERT
+R7-D8 (trunk road)       P    P    P     78.8%     D5-R7    0.931  PASS
+D8-R9 (trunk road)       P    P    P     78.8%     D6-R9    0.940  PASS
+
+[relief leg: production shift, exact sensitivity, then full re-verify]
+  ALERT closure D5-R7:
+    shift at F2 by -55.0 t/day (sensitivity -1.0000, exact), balancer absorbs
+    R1 target back to <= 80%: 80.0% -> PASS
+    R2 no new exceedance (worst other F3-R9 63.0%): PASS
+    R3 exact residual still 0: PASS
+  ALERT closure D6-R9:
+    shift at F2 by -55.0 t/day (sensitivity -1.0000, exact), balancer absorbs
+    R1 target back to <= 80%: 80.0% -> PASS
+    R2 no new exceedance (worst other D8-R9 78.8%): PASS
+    R3 exact residual still 0: PASS
+
+==============================================================================
+GATE 1: vocabulary-swap invariance (executed, not asserted)
+  two independent battery runs, one per pack:
+  closure rows identical: PASS (9 closures, verdicts and numbers bit-for-bit)
+  relief rows identical:  PASS
+  GATE 1: PASS (swapping nouns and units moved zero digits)
+
+GATE 2: archived anchor (vs the standard-system logs)
+  closure 1-4: FAIL(構造) (islanding archived)
+  closure 2-7: FAIL(構造) (islanding archived)
+  closure 3-9: FAIL(構造) (islanding archived)
+  verdict census: ALERT 2, FAIL(構造) 3, PASS 4 (archived: 2 / 3 / 4)
+  GATE 2: PASS
+
+GATE 3: relief re-verify (both ALERT closures)
+  both ALERTs closed to exactly 80.0% with R1/R2/R3 PASS: PASS
+
+AXIS 2 readout: engine swap on the same closures (numbers move)
+  closure 5-7, edge 6-9: linear screen 107.5% vs nonlinear engine 86.9% (Newton 6 iters; readout only: C6 in the battery uses the linear screen)
+  closure 6-9, edge 5-7: linear screen 107.5% vs nonlinear engine 97.0% (Newton 6 iters; readout only: C6 in the battery uses the linear screen)
+
+reading of the two axes:
+  vocabulary swap: zero digits moved (GATE 1). The five-gate grammar
+  is part of the computation, so it travels with the numbers.
+  engine swap: digits move (AXIS 2 readout). The gates still run;
+  which engine feeds which gate is a declared convention, and the
+  convention itself is checkable (C2/C3 compare two engines already).
+
+OVERALL: GATE1 PASS, GATE2 PASS, GATE3 PASS
