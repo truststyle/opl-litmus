@@ -1,4 +1,4 @@
-SWAPCORE 2026-12-11: one computation core, two vocabulary packs
+SWAPCORE rev 2 (2026-12-11): one computation core, two vocabulary packs
 static screening; synthetic translated benchmark; stdlib only
 
 ==============================================================================
@@ -30,17 +30,17 @@ B8-B9 (line)             P    P    P     78.8%     B6-B9    0.940  PASS
   ALERT closure B5-B7:
     shift at B2 by -55.0 MW (sensitivity -1.0000, exact), balancer absorbs
     R1 target back to <= 80%: 80.0% -> PASS
-    R2 no new exceedance (worst other B3-B9 63.0%): PASS
+    R2 no other edge over capacity (worst other B3-B9 63.0%): PASS
     R3 exact residual still 0: PASS
   ALERT closure B6-B9:
     shift at B2 by -55.0 MW (sensitivity -1.0000, exact), balancer absorbs
     R1 target back to <= 80%: 80.0% -> PASS
-    R2 no new exceedance (worst other B8-B9 78.8%): PASS
+    R2 no other edge over capacity (worst other B8-B9 78.8%): PASS
     R3 exact residual still 0: PASS
 
 ==============================================================================
 RENDER: LOGISTICS EDITION: LOGISTICS9, a declared translation of the SAME instance
-(b) declared: identical numbers under the declared mapping below. NOT operational logistics data; assumed capacities illustrative.
+(b) declared: numbers per the declared mapping below. NOT operational logistics data; assumed capacities illustrative.
 DECLARED MAPPING (宣言された対応; all conversions stated, none hidden):
   1 pu (100 MVA base)             -> 100 トン/日 (throughput unit)
   generator buses 1/2/3            -> factories F1 (balancer) / F2 / F3
@@ -48,7 +48,7 @@ DECLARED MAPPING (宣言された対応; all conversions stated, none hidden):
   no-load buses 4/7/9             -> relay nodes R4/R7/R9
   transformers (r = 0 branches)    -> access roads (capacity 250 トン/日, assumed)
   transmission lines              -> trunk roads (capacity 200 トン/日, assumed)
-  branch reactance x              -> routing split coefficient (same numbers)
+  branch reactance x (pu)         -> routing split coefficient (same numbers)
   AC voltage magnitude (pu)       -> service-margin score S (synthetic analogue)
   transport loss                  -> 0 by convention (conservation gate checks
                                      production == demand exactly)
@@ -78,20 +78,23 @@ D8-R9 (trunk road)       P    P    P     78.8%     D6-R9    0.940  PASS
   ALERT closure D5-R7:
     shift at F2 by -55.0 t/day (sensitivity -1.0000, exact), balancer absorbs
     R1 target back to <= 80%: 80.0% -> PASS
-    R2 no new exceedance (worst other F3-R9 63.0%): PASS
+    R2 no other edge over capacity (worst other F3-R9 63.0%): PASS
     R3 exact residual still 0: PASS
   ALERT closure D6-R9:
     shift at F2 by -55.0 t/day (sensitivity -1.0000, exact), balancer absorbs
     R1 target back to <= 80%: 80.0% -> PASS
-    R2 no new exceedance (worst other D8-R9 78.8%): PASS
+    R2 no other edge over capacity (worst other D8-R9 78.8%): PASS
     R3 exact residual still 0: PASS
 
 ==============================================================================
-GATE 1: vocabulary-swap invariance (executed, not asserted)
-  two independent battery runs, one per pack:
+GATE 1: vocabulary-swap invariance (packs feed the pipeline; falsifiable)
+  two battery runs, one per pack, each on its own instance data:
   closure rows identical: PASS (9 closures, verdicts and numbers bit-for-bit)
   relief rows identical:  PASS
-  GATE 1: PASS (swapping nouns and units moved zero digits)
+  GATE 1: PASS (any mis-transcribed digit in
+  either pack, or any hard-coded leak in the core, would fail here)
+  honest scope: certified consistency of the declared translation,
+  NOT domain equivalence (synthetic translated benchmark)
 
 GATE 2: archived anchor (vs the standard-system logs)
   closure 1-4: FAIL(構造) (islanding archived)
@@ -102,6 +105,8 @@ GATE 2: archived anchor (vs the standard-system logs)
 
 GATE 3: relief re-verify (both ALERT closures)
   both ALERTs closed to exactly 80.0% with R1/R2/R3 PASS: PASS
+  (boundary note: exactly 80.0 still reads ALERT under C6;
+   R1 is the relief protocol's own success verdict)
 
 AXIS 2 readout: engine swap on the same closures (numbers move)
   closure 5-7, edge 6-9: linear screen 107.5% vs nonlinear engine 86.9% (Newton 6 iters; readout only: C6 in the battery uses the linear screen)
